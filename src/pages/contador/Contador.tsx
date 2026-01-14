@@ -1,20 +1,16 @@
-﻿import { useState } from "react";
+﻿﻿import { useState } from "react";
 
 function Contador() {
+  const [valor, setValor] = useState<number>(0);
 
-    const [valor, setValor] = useState(0);
-
-    function handleClick() {
-        setValor(valor + 1);
-    }
-
-    return (
-        <div>
-            <h2>Componente Contador</h2>
-            <p>O valor atual é: {valor}</p>
-            <button onClick={handleClick}>Adicionar 1</button>
-        </div>
-    )
+  return (
+    <div>
+      <h2>Componente Contador</h2>
+      <p>O valor inicial do contador é: {valor}</p>
+      <button onClick={() => setValor(valor + 1)}>Incrementar</button>
+      <button onClick={() => setValor(0)}>Resetar</button>
+    </div>
+  )
 }
 
 export default Contador
